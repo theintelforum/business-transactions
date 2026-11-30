@@ -246,3 +246,13 @@ You can also open Backup / Restore in the app and use the built-in Help button f
 
 ## License
 Private/internal project unless you choose to add an explicit license.
+
+## Project layout & tests
+
+- `app.js` – Express setup, middleware, page and transaction routes
+- `routes/backup.js` – Google Drive backup / restore routes
+- `lib/` – `database.js` (SQLite storage via Node's built-in `node:sqlite`; data lives in `data/app.db`), `transactions.js` (validation, stats), `i18n.js` (translations), `uploads.js`, `backup.js`, `paths.js`
+- `npm test` runs the unit tests in `test/` against a temporary data directory.
+- Environment: `PORT`, `HOST` (default `127.0.0.1`), `APP_PASSWORD` (enables HTTP Basic auth), `DATA_DIR`, `UPLOAD_DIR`.
+
+- Storage: on first start, existing `data/*.json` files are imported into SQLite and renamed to `*.json.migrated`. Backups to Google Drive still use the JSON-in-zip format (old backups restore fine). Requires Node 22.13+.

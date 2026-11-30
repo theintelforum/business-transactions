@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title><%= labels.statsTitle %></title>
+        <title><%= labels.statsTitle %> – <%= settings.appBrand %></title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
         <header class="navbar navbar-expand-lg app-navbar py-3">
             <div class="container-xxl">
                 <div>
-                    <span class="navbar-brand text-white mb-0 h1 fs-4 fw-bold"><%= settings.appBrand || 'Business Transactions' %></span>
+                    <span class="navbar-brand text-white mb-0 h1 fs-4 fw-bold"><%= settings.appBrand %></span>
                     <p class="text-white-50 mb-0 small"><%= labels.statsSubtitle %></p>
                     <div class="d-flex flex-wrap gap-2 mt-2">
                         <a class="btn btn-sm btn-outline-light" href="/"><%= labels.backToLedger %></a>
@@ -263,7 +263,7 @@
                     return;
                 }
 
-                const monthlyRows = <%- JSON.stringify(stats.monthlyBreakdown) %>;
+                const monthlyRows = <%- safeJson(stats.monthlyBreakdown) %>;
                 const rowsAscending = [...monthlyRows].reverse();
                 const labels = rowsAscending.map((row) => row.monthLabel);
                 const totals = rowsAscending.map((row) => Number(row.total || 0));
@@ -274,7 +274,7 @@
                         labels,
                         datasets: [
                             {
-                                label: <%- JSON.stringify(labels.totalAmount) %>,
+                                label: <%- safeJson(labels.totalAmount) %>,
                                 data: totals,
                                 borderWidth: 1,
                                 borderRadius: 8,

@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Business Transactions</title>
+        <title><%= settings.appBrand %></title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
         <header class="navbar navbar-expand-lg app-navbar py-3">
             <div class="container-xxl">
                 <div>
-                    <span class="navbar-brand text-white mb-0 h1 fs-4 fw-bold"><%= settings.appBrand || labels.appTitle %></span>
+                    <span class="navbar-brand text-white mb-0 h1 fs-4 fw-bold"><%= settings.appBrand %></span>
                     <p class="text-white-50 mb-0 small"><%= labels.subtitle %></p>
                     <div class="d-flex flex-wrap gap-2 mt-2">
                         <% if (hasAnyAuditEntries) { %>
@@ -477,7 +477,7 @@
 
                             <div>
                                 <label for="appBrand" class="form-label fw-semibold"><%= labels.appBrand %></label>
-                                <input id="appBrand" name="appBrand" type="text" maxlength="80" class="form-control" value="<%= settings.appBrand || 'Business Transactions' %>" placeholder="Business Transactions" />
+                                <input id="appBrand" name="appBrand" type="text" maxlength="80" class="form-control" value="<%= settings.appBrand %>" placeholder="Business Transactions" />
                             </div>
 
                             <div>
@@ -631,8 +631,8 @@
             (() => {
                 const LANGUAGE_STORAGE_KEY = "preferredLanguage";
                 const currentLang = "<%= lang %>";
-                const initialErrorMessage = <%- JSON.stringify(error || "") %>;
-                const fallbackErrorMessage = <%- JSON.stringify(labels.unexpectedError) %>;
+                const initialErrorMessage = <%- safeJson(error || "") %>;
+                const fallbackErrorMessage = <%- safeJson(labels.unexpectedError) %>;
                 const CLIENT_ERROR_PREFIX = "[CLIENT]";
                 const SERVER_ERROR_PREFIX = "[SERVER]";
                 const errorModalElement = document.getElementById("errorModal");
@@ -683,15 +683,15 @@
                 const deleteTransactionForm = document.getElementById("deleteTransactionForm");
                 const confirmDeleteButton = document.getElementById("confirmDeleteButton");
                 const confirmReplaceReceiptButton = document.getElementById("confirmReplaceReceiptButton");
-                const shouldShowAnnualAlert = <%- JSON.stringify(Boolean(shouldShowAnnualAlert)) %>;
-                const receiptDirectory = <%- JSON.stringify(receiptDirectory || []) %>;
-                const requiredFieldMessage = <%- JSON.stringify(labels.requiredField) %>;
-                const duplicateReceiptMessage = <%- JSON.stringify(labels.duplicateReceiptNumber) %>;
-                const paymentReferenceRequiredMessage = <%- JSON.stringify(labels.paymentReferenceRequired) %>;
-                const invalidAttachmentTypeMessage = <%- JSON.stringify(labels.invalidAttachmentType || "Only image and PDF files are allowed.") %>;
-                const replaceReceiptConfirmMessage = <%- JSON.stringify(labels.replaceReceiptConfirm) %>;
-                const receiptPreviewLoadingMessage = <%- JSON.stringify(labels.receiptPreviewLoading || "Loading receipt preview...") %>;
-                const receiptPreviewUnavailableMessage = <%- JSON.stringify(labels.receiptPreviewUnavailable || "Preview is unavailable for this file type. Please download the receipt.") %>;
+                const shouldShowAnnualAlert = <%- safeJson(Boolean(shouldShowAnnualAlert)) %>;
+                const receiptDirectory = <%- safeJson(receiptDirectory || []) %>;
+                const requiredFieldMessage = <%- safeJson(labels.requiredField) %>;
+                const duplicateReceiptMessage = <%- safeJson(labels.duplicateReceiptNumber) %>;
+                const paymentReferenceRequiredMessage = <%- safeJson(labels.paymentReferenceRequired) %>;
+                const invalidAttachmentTypeMessage = <%- safeJson(labels.invalidAttachmentType || "Only image and PDF files are allowed.") %>;
+                const replaceReceiptConfirmMessage = <%- safeJson(labels.replaceReceiptConfirm) %>;
+                const receiptPreviewLoadingMessage = <%- safeJson(labels.receiptPreviewLoading || "Loading receipt preview...") %>;
+                const receiptPreviewUnavailableMessage = <%- safeJson(labels.receiptPreviewUnavailable || "Preview is unavailable for this file type. Please download the receipt.") %>;
                 let pendingDeleteTransactionId = "";
                 let activeReceiptPreviewObjectUrl = "";
                 let pendingReplaceReceiptForm = null;
@@ -742,8 +742,8 @@
 
                     if (extraCompactUiModeHelpText) {
                         extraCompactUiModeHelpText.textContent = compactEnabled
-                            ? (<%- JSON.stringify(labels.extraCompactUiModeHelp || "Applies an even smaller scale for high-density screens.") %>)
-                            : (<%- JSON.stringify(labels.extraCompactUiModeRequiresCompact || "Enable Compact UI first to unlock Extra compact mode.") %>);
+                            ? (<%- safeJson(labels.extraCompactUiModeHelp || "Applies an even smaller scale for high-density screens.") %>)
+                            : (<%- safeJson(labels.extraCompactUiModeRequiresCompact || "Enable Compact UI first to unlock Extra compact mode.") %>);
                     }
                 }
 
@@ -814,7 +814,7 @@
                         selectedRestoreFileId = "";
                         const restoreSelectedButton = document.getElementById("restoreSelectedButton");
                         if (!data.success || !data.files || !data.files.length) {
-                            restoreBackupList.innerHTML = `<div class="text-muted small">${<%- JSON.stringify(labels.restoreNoBackups || "No backups found on Google Drive.") %>}</div>`;
+                            restoreBackupList.innerHTML = `<div class="text-muted small">${<%- safeJson(labels.restoreNoBackups || "No backups found on Google Drive.") %>}</div>`;
                             if (restoreSelectedButton) restoreSelectedButton.classList.add("d-none");
                             return;
                         }
@@ -838,7 +838,7 @@
                             });
                             const text = document.createElement("span");
                             text.className = "small";
-                            text.innerHTML = `<span class="fw-semibold">${f.name}</span>${dateStr ? `<br><span class="text-muted">${dateStr}</span>` : ""}${sizeStr ? ` <span class="text-muted">(${sizeStr})</span>` : ""}`;
+                            text.innerHTML = `<span class="fw-semibold">${escapeHtml(f.name)}</span>${dateStr ? `<br><span class="text-muted">${escapeHtml(dateStr)}</span>` : ""}${sizeStr ? ` <span class="text-muted">(${escapeHtml(sizeStr)})</span>` : ""}`;
                             label.appendChild(radio);
                             label.appendChild(text);
                             restoreBackupList.appendChild(label);
@@ -1555,6 +1555,9 @@
 
                 safeRun(() => {
                     window.addEventListener("message", safeHandler(async (event) => {
+                        if (event.origin !== window.location.origin) {
+                            return;
+                        }
                         const eventType = String(event?.data?.type || "");
                         if (eventType !== "googleDriveAuthComplete" && eventType !== "googleDriveAuthFailed") {
                             return;
@@ -1608,7 +1611,7 @@
                                         await refreshBackupAuthState();
                                     }, 1500);
                                 } else {
-                                    credentialsSaveStatus.innerHTML = `<div class="alert alert-danger py-1 px-2 small mb-0">${data.error || "Failed to save credentials."}</div>`;
+                                    credentialsSaveStatus.innerHTML = `<div class="alert alert-danger py-1 px-2 small mb-0">${escapeHtml(data.error || "Failed to save credentials.")}</div>`;
                                     saveCredentialsButton.disabled = false;
                                 }
                             } catch {
@@ -1689,14 +1692,14 @@
                                                 const cleanupStatus = job.result.zipDeleted ?
                                                     "Local temporary zip deleted." :
                                                     "Local temporary zip could not be deleted.";
-                                                backupResults.innerHTML = `<div class="text-muted small mt-1"><strong>Backed up:</strong> ${filesList}<br><strong>Cleanup:</strong> ${cleanupStatus}</div>`;
+                                                backupResults.innerHTML = `<div class="text-muted small mt-1"><strong>Backed up:</strong> ${escapeHtml(filesList)}<br><strong>Cleanup:</strong> ${cleanupStatus}</div>`;
                                             }
                                             jobCompleted = true;
                                             break;
                                         }
 
                                         if (job.status === "failed") {
-                                            backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${job.error || "Backup failed"}</div>`;
+                                            backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${escapeHtml(job.error || "Backup failed")}</div>`;
                                             jobCompleted = true;
                                             break;
                                         }
@@ -1706,10 +1709,10 @@
                                 } else if (data.error === "not_authorized") {
                                     await refreshBackupAuthState();
                                 } else {
-                                    backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${data.error || "Backup failed"}</div>`;
+                                    backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${escapeHtml(data.error || "Backup failed")}</div>`;
                                 }
                             } catch (fetchError) {
-                                backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${fetchError.message}</div>`;
+                                backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${escapeHtml(fetchError.message)}</div>`;
                             } finally {
                                 backupNowButton.disabled = false;
                                 if (shouldHideBackupNowButton) {
@@ -1810,7 +1813,7 @@
                                             break;
                                         }
                                         if (job.status === "failed") {
-                                            backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${job.error || "Restore failed"}</div>`;
+                                            backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${escapeHtml(job.error || "Restore failed")}</div>`;
                                             restoreFromDriveButton.classList.remove("d-none");
                                             backupNowButton.classList.remove("d-none");
                                             jobCompleted = true;
@@ -1821,12 +1824,12 @@
                                 } else if (data.error === "not_authorized") {
                                     await refreshBackupAuthState();
                                 } else {
-                                    backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${data.error || "Restore failed"}</div>`;
+                                    backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${escapeHtml(data.error || "Restore failed")}</div>`;
                                     restoreFromDriveButton.classList.remove("d-none");
                                     backupNowButton.classList.remove("d-none");
                                 }
                             } catch (fetchError) {
-                                backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${fetchError.message}</div>`;
+                                backupStatus.innerHTML = `<div class="alert alert-danger mb-0"><strong>✗ Error:</strong> ${escapeHtml(fetchError.message)}</div>`;
                                 restoreFromDriveButton.classList.remove("d-none");
                                 backupNowButton.classList.remove("d-none");
                             } finally {
@@ -2025,6 +2028,42 @@
                     const newPaymentMethod = newTransactionForm.querySelector('[name="payment_method"]');
                     const newPaymentReference = newTransactionForm.querySelector('[name="payment_reference"]');
                     initializeCustomerAndPaymentFields(newTransactionForm);
+
+                    const lockedReceiptPrefix = <%- JSON.stringify(String(settings.receiptPrefix || '').trim()) %>;
+                    if (newReceiptInput && lockedReceiptPrefix) {
+                        const enforcePrefix = () => {
+                            const value = newReceiptInput.value;
+                            if (value.startsWith(lockedReceiptPrefix)) {
+                                if (newReceiptInput.selectionStart < lockedReceiptPrefix.length || newReceiptInput.selectionEnd < lockedReceiptPrefix.length) {
+                                    const end = Math.max(newReceiptInput.selectionEnd, lockedReceiptPrefix.length);
+                                    const start = Math.max(newReceiptInput.selectionStart, lockedReceiptPrefix.length);
+                                    newReceiptInput.setSelectionRange(start, end);
+                                }
+                                return;
+                            }
+                            // Prefix was damaged (e.g. cut/paste over it): restore it.
+                            newReceiptInput.value = lockedReceiptPrefix;
+                        };
+                        newReceiptInput.setAttribute("maxlength", String(40 + lockedReceiptPrefix.length));
+                        enforcePrefix();
+                        newReceiptInput.addEventListener("input", enforcePrefix);
+                        newReceiptInput.addEventListener("keydown", (event) => {
+                            const { selectionStart, selectionEnd } = newReceiptInput;
+                            const collapsed = selectionStart === selectionEnd;
+                            if ((event.key === "Backspace" && collapsed && selectionStart <= lockedReceiptPrefix.length)
+                                || (event.key === "Delete" && collapsed && selectionStart < lockedReceiptPrefix.length)
+                                || (!collapsed && selectionStart < lockedReceiptPrefix.length && (event.key === "Backspace" || event.key === "Delete"))) {
+                                event.preventDefault();
+                            }
+                        });
+                        newReceiptInput.addEventListener("focus", () => {
+                            setTimeout(() => {
+                                if (newReceiptInput.selectionStart < lockedReceiptPrefix.length) {
+                                    newReceiptInput.setSelectionRange(lockedReceiptPrefix.length, lockedReceiptPrefix.length);
+                                }
+                            }, 0);
+                        });
+                    }
 
                     if (newAttachmentInput) {
                         newAttachmentInput.addEventListener("change", safeHandler(() => {

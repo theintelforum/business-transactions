@@ -1,11 +1,12 @@
 {
   "name": "business-transactions-app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Express + EJS app for tracking business transactions with JSON file storage",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "test": "node --test test/"
   },
   "keywords": [
     "express",
@@ -15,18 +16,21 @@
   ],
   "author": "Uri Gobey",
   "dependencies": {
-    "archiver": "^7.0.1",
-    "bootstrap": "^5.3.3",
-    "dotenv": "^16.4.5",
-    "ejs": "^3.1.10",
-    "express": "^4.21.2",
+    "archiver": "^8.0.0",
+    "bootstrap": "^5.3.9",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
     "flatpickr": "^4.6.13",
-    "googleapis": "^140.0.0",
-    "marked": "^18.0.3",
-    "multer": "^2.1.1",
-    "unzipper": "^0.12.3"
+    "googleapis": "^190.0.0",
+    "marked": "^18.3.0",
+    "multer": "^2.5.0",
+    "unzipper": "^0.12.5"
   },
   "devDependencies": {
-    "nodemon": "^3.1.7"
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }
